@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+import io
+import json
+import tempfile
+import time
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
 
 from fastagent import AgentTracer
 from fastagent_trace import TraceEvent, TraceRecorder, TraceValidationError
@@ -157,7 +164,7 @@ class AgentTracerOutputTests(unittest.TestCase):
         with tracer.span("plan"):
             time.sleep(0.001)
 
-        output = StringIO()
+        output = io.StringIO()
         with redirect_stdout(output):
             tracer.print_tree()
 

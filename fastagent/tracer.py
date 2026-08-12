@@ -190,7 +190,8 @@ class AgentTracer:
         print(header)
         lines: List[str] = []
         for i, child in enumerate(self._root.children):
-            print("\n".join(lines))
+            child._render_tree(lines, "", i == len(self._root.children) - 1)
+        print("\n".join(lines))
         print("─" * 50)
 
     def to_dict(self) -> Dict[str, Any]:
