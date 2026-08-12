@@ -7,7 +7,7 @@
 """
 
 from .agent import Agent
-from .memory import InMemoryMemory, Memory
+from .memory import InMemoryMemory, JSONFileMemory, Memory
 from .model import Model, ModelAgent
 from .skill import Skill, SkillRegistry
 from .tracer import AgentTracer, TraceSpan
@@ -19,6 +19,7 @@ __all__ = [
     "Agent",
     "AgentTracer",
     "InMemoryMemory",
+    "JSONFileMemory",
     "Memory",
     "Model",
     "ModelAgent",
